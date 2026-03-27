@@ -1,0 +1,148 @@
+# Skill Metadata for Dynamic Skill Injection
+# Maps skill names to their implementation paths and descriptions
+
+skills:
+  # Medical AI Skills
+  cgmacros_dataloader:
+    path: "~/.openclaw/workspace/cgmacros_dataloader.py"
+    description: "Load CGMacros patient data for medical AI evaluation"
+    triggers: ["cgmacros", "insulin", "glucose", "medical", "patient"]
+    type: "python_script"
+    dependencies: ["pandas", "numpy", "torch"]
+    
+  vitaldb_dataloader:
+    path: "~/.openclaw/workspace/vitaldb_dataloader.py"
+    description: "Load VitalDB ICU patient data (32 channels, 300 patients)"
+    triggers: ["vitaldb", "icu", "32-channel", "forecasting"]
+    type: "python_script"
+    dependencies: ["pandas", "numpy", "torch"]
+    
+  energy_based_inference:
+    path: "~/.openclaw/skills/energy-based-inference/SKILL.md"
+    description: "System 2 energy-based inference for V7 model"
+    triggers: ["energy", "system 2", "counterfactual", "ts_loss", "optimization"]
+    type: "skill"
+    dependencies: ["torch"]
+    
+  run_probe:
+    path: "~/.openclaw/workspace/run_probe.py"
+    description: "Evaluation pipeline for V7 model metrics"
+    triggers: ["evaluate", "metrics", "probe", "test", "validation"]
+    type: "python_script"
+    dependencies: ["torch", "sklearn"]
+  
+  # Research Skills
+  autoresearch:
+    path: "~/.openclaw/skills/exiao-skills/autoresearch/SKILL.md"
+    description: "AutoResearcher for hyperparameter optimization"
+    triggers: ["autoresearch", "hyperparameter", "optimize", "ablation"]
+    type: "skill"
+    dependencies: []
+    
+  latex-tables:
+    path: "~/.openclaw/skills/exiao-skills/latex-tables/SKILL.md"
+    description: "Generate LaTeX tables for paper results"
+    triggers: ["latex", "table", "paper", "results", "neurips"]
+    type: "skill"
+    dependencies: []
+    
+  gemini-api:
+    path: "~/.openclaw/skills/exiao-skills/gemini-api/SKILL.md"
+    description: "API integration with Gemini 3.1 Pro for baseline comparisons"
+    triggers: ["gemini", "api", "baseline", "comparison", "llm"]
+    type: "skill"
+    dependencies: ["google-generativeai"]
+  
+  # Social Media Skills
+  tweet-ideas:
+    path: "~/.openclaw/skills/exiao-skills/tweet-ideas/SKILL.md"
+    description: "Generate viral X/Twitter content ideas"
+    triggers: ["tweet", "x", "viral", "social", "content"]
+    type: "skill"
+    dependencies: []
+    
+  typefully:
+    path: "~/.openclaw/skills/exiao-skills/typefully/SKILL.md"
+    description: "Schedule and optimize social media posts"
+    triggers: ["schedule", "post", "social media", "typefully"]
+    type: "skill"
+    dependencies: []
+    
+  headlines:
+    path: "~/.openclaw/skills/exiao-skills/headlines/SKILL.md"
+    description: "Generate compelling headlines and hooks"
+    triggers: ["headline", "hook", "title", "clickbait"]
+    type: "skill"
+    dependencies: []
+    
+  # Engineering Skills
+  superpowers-coding:
+    path: "~/.openclaw/skills/superpowers-coding/SKILL.md"
+    description: "Advanced coding patterns and debugging"
+    triggers: ["code", "debug", "programming", "python", "script"]
+    type: "skill"
+    dependencies: []
+    
+  fix-sentry-issues:
+    path: "~/.openclaw/skills/exiao-skills/fix-sentry-issues/SKILL.md"
+    description: "Fix Sentry error tracking issues"
+    triggers: ["sentry", "error", "bug", "fix", "debug"]
+    type: "skill"
+    dependencies: []
+    
+  skill-creator:
+    path: "~/.openclaw/skills/skill-creator/SKILL.md"
+    description: "Create and package AgentSkills"
+    triggers: ["skill", "create", "package", "agent", "skill-creator"]
+    type: "skill"
+    dependencies: []
+  
+  # Paper Writing Skills
+  article-writer:
+    path: "~/.openclaw/skills/exiao-skills/article-writer/SKILL.md"
+    description: "Write articles and blog posts"
+    triggers: ["article", "blog", "write", "content", "post"]
+    type: "skill"
+    dependencies: []
+    
+  substack-draft:
+    path: "~/.openclaw/skills/exiao-skills/substack-draft/SKILL.md"
+    description: "Draft Substack newsletters"
+    triggers: ["substack", "newsletter", "email", "draft"]
+    type: "skill"
+    dependencies: []
+    
+  editor-in-chief:
+    path: "~/.openclaw/skills/exiao-skills/editor-in-chief/SKILL.md"
+    description: "Edit and proofread content"
+    triggers: ["edit", "proofread", "review", "quality", "polish"]
+    type: "skill"
+    dependencies: []
+
+# Skill Categories (for organization)
+categories:
+  medical_ai:
+    - cgmacros_dataloader
+    - vitaldb_dataloader
+    - energy_based_inference
+    - run_probe
+    
+  research:
+    - autoresearch
+    - latex-tables
+    - gemini-api
+    
+  social_media:
+    - tweet-ideas
+    - typefully
+    - headlines
+    
+  engineering:
+    - superpowers-coding
+    - fix-sentry-issues
+    - skill-creator
+    
+  paper_writing:
+    - article-writer
+    - substack-draft
+    - editor-in-chief

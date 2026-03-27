@@ -1,0 +1,44 @@
+channels:
+  '#dwight':
+  - medical_ai
+  - research
+  '#kelly':
+  - social_media
+  '#ross':
+  - engineering
+  - research
+topic_keywords:
+  engineering:
+  - code
+  - debug
+  - fix
+  - python
+  - script
+  medical_ai:
+  - cgmacros
+  - insulin
+  - glucose
+  - heart rate
+  - physio
+  - v7
+  - world model
+  research:
+  - evaluate
+  - metrics
+  - paper
+  - neurips
+  - experiment
+  social_media:
+  - tweet
+  - post
+  - viral
+  - content
+topics:
+  medical_ai:
+  - cgmacros_dataloader
+  - energy_based_inference
+  - run_probe
+  research:
+  - autoresearch
+  - latex-tables
+  - gemini-api
